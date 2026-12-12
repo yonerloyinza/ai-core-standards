@@ -5,10 +5,11 @@
 Antes de planificar, responder o cambiar archivos:
 
 1. Lee todos los archivos aplicables de `.ai-core/core/`.
-2. Lee `.agent/STATE.json` y conserva su continuidad al cerrar cada tarea.
-3. Revisa este archivo y la documentación pertinente en `docs/`.
-4. Presenta un plan antes de modificar código. Pregunta si una ambigüedad puede cambiar alcance, comportamiento, seguridad o compatibilidad.
-5. Sigue las instrucciones modulares de `.ai-core/skills/` cuando correspondan.
+2. Lee `.ai-core/GLOBAL_AGENTS.md` y aplica sus reglas compartidas.
+3. Lee `.agent/STATE.json` y conserva su continuidad al cerrar cada tarea.
+4. Revisa este archivo y la documentación pertinente en `docs/`.
+5. Presenta un plan antes de modificar código. Pregunta si una ambigüedad puede cambiar alcance, comportamiento, seguridad o compatibilidad.
+6. Sigue las instrucciones modulares de `.ai-core/skills/` cuando correspondan.
 
 No asumas que una plantilla sin rellenar contiene decisiones del proyecto. Si falta información que bloquea el trabajo, pide una aclaración.
 

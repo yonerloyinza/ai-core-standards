@@ -1,0 +1,22 @@
+[project]
+name = "ai-core-planner"
+version = "1.0.0"
+description = "SQLite-backed hierarchical planning MCP server and read-only monitor"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.167.0",
+    "mcp[cli]==1.30.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "pytest==8.4.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]

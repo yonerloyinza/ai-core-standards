@@ -18,6 +18,8 @@
 ## Compactación de contexto
 
 - Al cerrar cada microtarea, añade al resumen persistente los logros verificables, archivos o áreas afectadas, pruebas ejecutadas, decisiones, bloqueos y siguiente paso.
+- Cuando `plan_complete_task` esté disponible, úsalo al cerrar cada microtarea validada con un resumen conciso y `artifacts` con las rutas modificadas; es el mecanismo operativo oficial para compactar el contexto y desbloquear dependencias.
+- No completes una tarea MCP sin ejecutar antes sus validaciones. Registra bloqueos con `plan_block_task` y conserva el motivo.
 - Conserva solo detalles necesarios para continuar; elimina repeticiones y razonamientos ya resueltos.
 - Mantén los subplanes sincronizados con el resumen y evita marcar como completado trabajo no validado.
 - Tras guardar el resumen, usa el estado persistido como referencia y evita repetir contexto extenso en la conversación activa.

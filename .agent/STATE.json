@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "project_name": "ai-core-standards",
+    "repository": "https://github.com/yonerloyinza/ai-core-standards",
+    "created_at": "2026-12-11T13:19:02-04:00",
+    "updated_at": "2026-12-11"
+  },
+  "current_phase": "completed",
+  "active_task": null,
+  "subplans": [
+    {
+      "id": "planner-engine",
+      "title": "SQLite planner engine and tests",
+      "status": "completed"
+    },
+    {
+      "id": "planner-mcp-monitor",
+      "title": "MCP server and plan monitor",
+      "status": "completed"
+    },
+    {
+      "id": "planner-global-integration",
+      "title": "Global rules and client installers",
+      "status": "completed"
+    },
+    {
+      "id": "planner-documentation-validation",
+      "title": "Documentation and full validation",
+      "status": "completed"
+    }
+  ],
+  "architectural_decisions": [
+    {
+      "decision": "Keep the planner database project-local at .agent/plan.db and resolve it from the caller's current working directory for each operation.",
+      "reason": "The MCP server is installed globally but must isolate plans by active project.",
+      "consequences": "MCP client configurations must launch the server with the active workspace as cwd; the monitor accepts an explicit --db path."
+    },
+    {
+      "decision": "Use SQLite transactions with BEGIN IMMEDIATE for task claims and JSON arrays for dependency/artifact fields.",
+      "reason": "Atomic claims prevent two agents from acquiring the same ready task while retaining a simple self-contained database.",
+      "consequences": "The engine validates foreign-key project ownership and detects cycles before committing a plan."
+    }
+  ],
+  "compacted_context": "Implemented mcp-planner as a project-local SQLite DAG engine with atomic claims, declared file-scope collision detection/parallel groups, completion summaries, block reasons, FastMCP STDIO server, and a read-only FastAPI dashboard. Added tested JSONC-preserving registration for Kilo/OpenCode global MCP configs, shared GLOBAL_AGENTS.md loading, and install-global shell/PowerShell bootstraps. Client MCP commands use uv run --project --no-dev, creating/synchronizing packages in mcp-planner/.venv on startup; each active project owns .agent/plan.db. Added docs and 15 passing tests. Verified cold MCP startup in a fresh temporary venv and project-scoped DB creation, shell syntax, JSON, lockfile, Python syntax, and temp-home installer idempotence. PowerShell syntax was not executable-validated because pwsh is unavailable. No commit was created."
+}

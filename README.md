@@ -8,6 +8,9 @@ Núcleo reutilizable de gobernanza de ingeniería, calidad y memoria de agentes 
 - `skills/`: procedimientos detallados para Git/Conventional Commits y validación basada en pruebas.
 - `templates/`: estado JSON inicial e instrucciones de proyecto para `AGENTS.md`.
 - `install.sh`, `install.ps1`: instaladores para Bash y PowerShell.
+- `mcp-planner/`: servidor MCP con planificador SQLite, monitor local y pruebas.
+- `GLOBAL_AGENTS.md`: reglas compartidas para clientes configurados globalmente.
+- `install-global.sh`, `install-global.ps1`: bootstrap aislado y registro MCP global.
 
 ## Vincular a un proyecto nuevo
 
@@ -28,6 +31,24 @@ El instalador añade o inicializa `.ai-core`, crea `.agent/` y `docs/`, copia `.
 Para personalizar la URL en Bash, define `AI_CORE_STANDARDS_URL` antes de ejecutar el instalador. En PowerShell, proporciona `-RepositoryUrl <URL>`.
 
 Los proyectos que usen Cursor o Claude Code pueden crear `.cursorrules` o `CLAUDE.md` con instrucciones para leer `AGENTS.md` y `.ai-core/core/`. El instalador lo informa sin crear archivos de configuración de herramienta que puedan entrar en conflicto con reglas existentes.
+
+## Instalar el planificador MCP
+
+Instala `uv` y ejecuta una vez por máquina desde este checkout para preparar `mcp-planner/.venv`, instalar solo las dependencias de ejecución desde el lockfile y registrar `plan-orchestrator` en la configuración global de Kilo Code y OpenCode:
+
+```bash
+./install-global.sh
+```
+
+En Windows PowerShell:
+
+```powershell
+.\install-global.ps1
+```
+
+Los instaladores crean respaldos antes de cambiar configuraciones existentes y conservan sus ajustes. El comando usa `uv run`, que prepara o sincroniza las dependencias ausentes en `mcp-planner/.venv` al iniciar el servidor, sin modificar Python del sistema ni crear un entorno en cada proyecto. Reinicia los clientes y verifica con `kilo mcp list` y `opencode mcp list`; en la extensión Kilo revisa **Settings → Agent Behaviour → MCP Servers**. La herramienta MCP obtiene `.agent/plan.db` del directorio de trabajo del proyecto activo y lo crea con el primer uso.
+
+El servidor MCP es local y usa STDIO. El monitor web es independiente; consulta [mcp-planner/README.md](./mcp-planner/README.md) para el flujo `plan_*`, pruebas y monitor. Al incluir el submódulo en un proyecto, no se instala Python en el sistema ni se crea un entorno por proyecto: los paquetes se preparan en el checkout global mediante este instalador y cada proyecto crea `.agent/plan.db` al primer uso de `plan_*`.
 
 ## Actualizar reglas en un proyecto existente
 

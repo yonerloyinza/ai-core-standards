@@ -1,0 +1,7 @@
+mcp-planner/.venv/
+**/__pycache__/
+**/.pytest_cache/
+mcp-planner/.coverage
+.agent/plan.db
+.agent/plan.db-shm
+.agent/plan.db-wal

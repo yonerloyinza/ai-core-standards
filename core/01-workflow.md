@@ -15,6 +15,16 @@
 - Asigna a cada subagente un objetivo acotado, archivos o límites claros, resultado esperado y condición de parada. Integra y verifica sus resultados antes de cerrar.
 - Actualiza el plan y el estado persistente cuando una tarea se complete, cambie de alcance o quede bloqueada.
 
+## Orquestación obligatoria con MCP
+
+- Si las herramientas MCP `plan_*` están disponibles, está prohibido mantener el plan de trabajo en texto plano como fuente de verdad. Registra el plan jerárquico con `plan_create` y declara en `artifacts` las rutas relativas previstas para cada tarea (usa `[]` si no escribe archivos).
+- Consulta `plan_get_next_tasks` antes de seleccionar una microtarea; reclama cada tarea con `plan_claim_task` antes de ejecutarla.
+- Inicia subagentes en paralelo solo con IDs de una misma entrada de `parallel_groups` cuando `can_parallelize` sea `true`; reclama una tarea distinta por agente. Declara las rutas esperadas en `artifacts` al crear tareas y confirma que no existan efectos secundarios o dependencias no declaradas.
+- Cierra cada tarea validada con `plan_complete_task`, incluyendo un resumen compacto y las rutas de archivos modificados. Esto desbloquea dependencias.
+- Usa `plan_block_task` con la razón concreta cuando se necesite una decisión, acceso o desbloqueo humano; no marques trabajo bloqueado como completado.
+- Consulta `plan_status` al reanudar, verificar el estado o cerrar el trabajo. Mantén `.agent/STATE.json` y `/docs` sincronizados con la continuidad; no los reemplaces por el plan MCP.
+- Si las herramientas `plan_*` no están disponibles, declara esa limitación y usa el plan persistente alternativo del proyecto.
+
 ## Ciclo atómico de desarrollo
 
 Para cada microtarea:
